@@ -1,0 +1,51 @@
+# ===== dataset =====
+data_path: data/recbole
+dataset: oulad
+
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+
+# load columns
+load_col:
+  inter: [user_id, item_id, timestamp, strength, course_session_id]
+  item:  [item_id, activity_type, week_from, week_to, course_session_id]
+
+# ===== sequential setting =====
+MAX_ITEM_LIST_LENGTH: 50
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list
+
+# SASRec in RecBole uses Cross-Entropy (CE) => NO negative sampling in TRAIN
+train_neg_sample_args: null
+
+# ===== evaluation =====
+# Time-ordered split (built-in)
+eval_args:
+  split: {RS: [0.8, 0.1, 0.1]}
+  order: TO
+  mode: full
+
+metrics: [Recall, NDCG, Hit]
+topk: [5, 10, 20]
+valid_metric: NDCG@10
+
+# ===== model: SASRec =====
+model: SASRec
+embedding_size: 64
+hidden_size: 64
+num_heads: 2
+num_layers: 2
+dropout_prob: 0.2
+
+# ===== training =====
+train_batch_size: 256
+eval_batch_size: 1024
+learning_rate: 0.001
+epochs: 50
+stopping_step: 5
+seed: 42
+reproducibility: true
+
+# ===== device =====
+device: cuda

@@ -1,0 +1,7 @@
+model,k,hitrate,ndcg
+popularity,5,0.8272,0.7775
+popularity,10,0.8711,0.7918
+popularity,20,0.9124,0.8022
+als,5,0.7529,0.6795
+als,10,0.8136,0.6991
+als,20,0.8787,0.7156
