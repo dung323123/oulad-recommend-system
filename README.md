@@ -153,6 +153,7 @@ A lightweight web application demonstrates the system by:
   - week information (if available)
 
 The UI is intentionally minimal and focuses on **interpretability over visual complexity**.
+<img width="1905" height="1022" alt="image" src="https://github.com/user-attachments/assets/51871e4a-e990-429c-b7b6-9d5c1ddea820" />
 
 
 
